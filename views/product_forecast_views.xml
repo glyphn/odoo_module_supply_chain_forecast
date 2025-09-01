@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Product Form View Extension -->
+        <record id="view_product_form_forecast" model="ir.ui.view">
+            <field name="name">product.product.form.forecast</field>
+            <field name="model">product.product</field>
+            <field name="inherit_id" ref="product.product_normal_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook" position="inside">
+                    <page string="Forecasting" name="forecasting" attrs="{'invisible': [('type', '!=', 'product')]}">
+                        <group>
+                            <group string="Forecasting Configuration">
+                                <field name="forecast_enabled"/>
+                                <field name="forecast_method_id" attrs="{'invisible': [('forecast_enabled', '=', False)]}"/>
+                                <field name="forecast_parameter_id" attrs="{'invisible': [('forecast_enabled', '=', False)]}"/>
+                            </group>
+                            <group string="Inventory Optimization">
+                                <field name="reorder_point" attrs="{'invisible': [('forecast_enabled', '=', False)]}"/>
+                                <field name="safety_stock" attrs="{'invisible': [('forecast_enabled', '=', False)]}"/>
+                                <field name="max_stock" attrs="{'invisible': [('forecast_enabled', '=', False)]}"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Lead Time &amp; Supplier">
+                                <field name="supplier_lead_time" attrs="{'invisible': [('forecast_enabled', '=', False)]}"/>
+                                <field name="preferred_supplier_id" attrs="{'invisible': [('forecast_enabled', '=', False)]}"/>
+                            </group>
+                            <group string="Cost Parameters">
+                                <field name="unit_cost" attrs="{'invisible': [('forecast_enabled', '=', False)]}"/>
+                                <field name="setup_cost" attrs="{'invisible': [('forecast_enabled', '=', False)]}"/>
+                                <field name="holding_cost_rate" attrs="{'invisible': [('forecast_enabled', '=', False)]}"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Performance Metrics">
+                                <field name="forecast_accuracy" widget="percentage" readonly="1"/>
+                                <field name="stockout_risk" widget="percentage" readonly="1"/>
+                                <field name="turnover_rate" readonly="1"/>
+                            </group>
+                            <group string="Actions">
+                                <button name="action_generate_forecast" string="Generate Forecast" type="object" class="oe_highlight" attrs="{'invisible': [('forecast_enabled', '=', False)]}"/>
+                                <button name="action_view_forecasts" string="View Forecasts" type="object" attrs="{'invisible': [('forecast_enabled', '=', False)]}"/>
+                                <button name="action_view_replenishment_proposals" string="View Proposals" type="object" attrs="{'invisible': [('forecast_enabled', '=', False)]}"/>
+                                <button name="action_optimize_inventory" string="Optimize Inventory" type="object" class="oe_highlight" attrs="{'invisible': [('forecast_enabled', '=', False)]}"/>
+                            </group>
+                        </group>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+        
+        <!-- Product Forecast Action -->
+        <record id="action_product_forecast" model="ir.actions.act_window">
+            <field name="name">Product Forecasts</field>
+            <field name="res_model">product.product</field>
+            <field name="view_mode">tree,form,kanban</field>
+            <field name="domain">[('forecast_enabled', '=', True), ('type', '=', 'product')]</field>
+            <field name="context">{'default_forecast_enabled': True, 'default_type': 'product'}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Enable forecasting for your products!
+                </p>
+                <p>
+                    Select products and enable forecasting to start predicting demand
+                    and optimizing inventory levels.
+                </p>
+            </field>
+        </record>
+        
+        <!-- Product Forecast Tree View -->
+        <record id="view_product_forecast_tree" model="ir.ui.view">
+            <field name="name">product.product.forecast.tree</field>
+            <field name="model">product.product</field>
+            <field name="arch" type="xml">
+                <tree string="Product Forecasts" decoration-info="stockout_risk > 50" decoration-success="forecast_accuracy > 80">
+                    <field name="name"/>
+                    <field name="default_code"/>
+                    <field name="categ_id"/>
+                    <field name="qty_available"/>
+                    <field name="reorder_point"/>
+                    <field name="safety_stock"/>
+                    <field name="forecast_accuracy" widget="percentage"/>
+                    <field name="stockout_risk" widget="percentage"/>
+                    <field name="turnover_rate"/>
+                    <field name="forecast_method_id"/>
+                    <field name="supplier_lead_time"/>
+                    <field name="unit_cost"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Product Forecast Search View -->
+        <record id="view_product_forecast_search" model="ir.ui.view">
+            <field name="name">product.product.forecast.search</field>
+            <field name="model">product.product</field>
+            <field name="arch" type="xml">
+                <search string="Search Product Forecasts">
+                    <field name="name"/>
+                    <field name="default_code"/>
+                    <field name="categ_id"/>
+                    <field name="forecast_method_id"/>
+                    <field name="preferred_supplier_id"/>
+                    <filter string="Forecasting Enabled" name="forecast_enabled" domain="[('forecast_enabled', '=', True)]"/>
+                    <filter string="High Stockout Risk" name="high_risk" domain="[('stockout_risk', '>', 50)]"/>
+                    <filter string="Low Accuracy" name="low_accuracy" domain="[('forecast_accuracy', '&lt;', 80)]"/>
+                    <filter string="Below Reorder Point" name="below_reorder" domain="[('qty_available', '&lt;', 'reorder_point')]"/>
+                    <separator/>
+                    <filter string="My Products" name="my_products" domain="[('create_uid', '=', uid)]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Category" name="category" context="{'group_by': 'categ_id'}"/>
+                        <filter string="Forecast Method" name="method" context="{'group_by': 'forecast_method_id'}"/>
+                        <filter string="Supplier" name="supplier" context="{'group_by': 'preferred_supplier_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

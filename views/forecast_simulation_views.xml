@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Forecast Simulation Tree View -->
+        <record id="view_forecast_simulation_tree" model="ir.ui.view">
+            <field name="name">forecast.simulation.tree</field>
+            <field name="model">forecast.simulation</field>
+            <field name="arch" type="xml">
+                <tree string="Forecast Simulations" decoration-info="state == 'draft'" decoration-success="state == 'completed'" decoration-warning="state == 'running'">
+                    <field name="name"/>
+                    <field name="product_id"/>
+                    <field name="location_id"/>
+                    <field name="simulation_date"/>
+                    <field name="total_scenarios"/>
+                    <field name="completed_scenarios"/>
+                    <field name="average_accuracy" widget="percentage"/>
+                    <field name="best_scenario_id"/>
+                    <field name="worst_scenario_id"/>
+                    <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-warning="state == 'running'" decoration-success="state == 'completed'" decoration-danger="state == 'cancelled'"/>
+                    <field name="user_id"/>
+                    <field name="completed_date"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Forecast Simulation Form View -->
+        <record id="view_forecast_simulation_form" model="ir.ui.view">
+            <field name="name">forecast.simulation.form</field>
+            <field name="model">forecast.simulation</field>
+            <field name="arch" type="xml">
+                <form string="Forecast Simulation">
+                    <header>
+                        <button name="action_run_simulation" string="Run Simulation" type="object" class="oe_highlight" states="draft"/>
+                        <button name="action_cancel_simulation" string="Cancel" type="object" states="draft,running"/>
+                        <button name="action_view_scenarios" string="View Scenarios" type="object"/>
+                        <button name="action_compare_scenarios" string="Compare Scenarios" type="object" states="completed"/>
+                        <button name="action_apply_best_scenario" string="Apply Best Scenario" type="object" class="oe_highlight" states="completed"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,running,completed"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Simulation Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Simulation Parameters">
+                                <field name="product_id"/>
+                                <field name="location_id"/>
+                                <field name="warehouse_id"/>
+                                <field name="base_forecast_plan_id"/>
+                            </group>
+                            <group string="Base Configuration">
+                                <field name="base_forecast_method_id"/>
+                                <field name="base_forecast_parameter_id"/>
+                                <field name="simulation_date"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Performance Metrics">
+                                <field name="total_scenarios"/>
+                                <field name="completed_scenarios"/>
+                                <field name="average_accuracy" widget="percentage"/>
+                            </group>
+                            <group string="Best &amp; Worst Scenarios">
+                                <field name="best_scenario_id"/>
+                                <field name="worst_scenario_id"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Date Range">
+                                <field name="start_date"/>
+                                <field name="end_date"/>
+                            </group>
+                            <group string="User Information">
+                                <field name="user_id"/>
+                                <field name="completed_by"/>
+                                <field name="completed_date"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Scenarios" name="scenarios">
+                                <field name="simulation_scenario_ids" readonly="1">
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="forecast_method_id"/>
+                                        <field name="forecast_parameter_id"/>
+                                        <field name="forecasted_quantity"/>
+                                        <field name="forecast_accuracy" widget="percentage"/>
+                                        <field name="confidence_level" widget="percentage"/>
+                                        <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-warning="state == 'running'" decoration-success="state == 'completed'" decoration-danger="state == 'failed'"/>
+                                        <field name="duration_seconds"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Notes" name="notes">
+                                <field name="description" placeholder="Add description..."/>
+                                <field name="notes" placeholder="Add notes..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Forecast Simulation Search View -->
+        <record id="view_forecast_simulation_search" model="ir.ui.view">
+            <field name="name">forecast.simulation.search</field>
+            <field name="model">forecast.simulation</field>
+            <field name="arch" type="xml">
+                <search string="Search Forecast Simulations">
+                    <field name="name"/>
+                    <field name="product_id"/>
+                    <field name="location_id"/>
+                    <field name="user_id"/>
+                    <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                    <filter string="Running" name="running" domain="[('state', '=', 'running')]"/>
+                    <filter string="Completed" name="completed" domain="[('state', '=', 'completed')]"/>
+                    <filter string="Cancelled" name="cancelled" domain="[('state', '=', 'cancelled')]"/>
+                    <separator/>
+                    <filter string="My Simulations" name="my_simulations" domain="[('user_id', '=', uid)]"/>
+                    <filter string="This Month" name="this_month" domain="[('simulation_date', '&gt;=', (context_today() + relativedelta(day=1)).strftime('%Y-%m-%d')), ('simulation_date', '&lt;=', (context_today() + relativedelta(months=1, day=1, days=-1)).strftime('%Y-%m-%d'))]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Product" name="product" context="{'group_by': 'product_id'}"/>
+                        <filter string="Location" name="location" context="{'group_by': 'location_id'}"/>
+                        <filter string="Status" name="status" context="{'group_by': 'state'}"/>
+                        <filter string="Month" name="month" context="{'group_by': 'simulation_date:month'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Forecast Simulation Action -->
+        <record id="action_forecast_simulation" model="ir.actions.act_window">
+            <field name="name">Forecast Simulations</field>
+            <field name="res_model">forecast.simulation</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first forecast simulation!
+                </p>
+                <p>
+                    Simulations allow you to compare different forecasting methods and parameters
+                    to find the best approach for your products.
+                </p>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

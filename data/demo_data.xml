@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Demo Data for Supply Chain Forecasting Module -->
+        
+        <!-- Demo Products with Forecasting Enabled -->
+        <record id="demo_product_laptop" model="product.product">
+            <field name="name">Laptop Computer - Premium</field>
+            <field name="default_code">LAPTOP-001</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+            <field name="list_price">1200.00</field>
+            <field name="standard_price">800.00</field>
+            <field name="forecast_enabled">True</field>
+            <field name="forecast_method_id" ref="forecast_method_exponential_smoothing"/>
+            <field name="forecast_parameter_id" ref="forecast_parameter_balanced"/>
+            <field name="reorder_point">50.0</field>
+            <field name="safety_stock">20.0</field>
+            <field name="max_stock">200.0</field>
+            <field name="supplier_lead_time">30</field>
+            <field name="unit_cost">800.00</field>
+            <field name="holding_cost_rate">25.0</field>
+        </record>
+        
+        <record id="demo_product_mouse" model="product.product">
+            <field name="name">Wireless Mouse</field>
+            <field name="default_code">MOUSE-001</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+            <field name="list_price">25.00</field>
+            <field name="standard_price">15.00</field>
+            <field name="forecast_enabled">True</field>
+            <field name="forecast_method_id" ref="forecast_method_moving_average"/>
+            <field name="forecast_parameter_id" ref="forecast_parameter_high_frequency"/>
+            <field name="reorder_point">100.0</field>
+            <field name="safety_stock">30.0</field>
+            <field name="max_stock">500.0</field>
+            <field name="supplier_lead_time">7</field>
+            <field name="unit_cost">15.00</field>
+            <field name="holding_cost_rate">20.0</field>
+        </record>
+        
+        <record id="demo_product_keyboard" model="product.product">
+            <field name="name">Mechanical Keyboard</field>
+            <field name="default_code">KB-001</field>
+            <field name="type">product</field>
+            <field name="categ_id" ref="product.product_category_all"/>
+            <field name="list_price">150.00</field>
+            <field name="standard_price">90.00</field>
+            <field name="forecast_enabled">True</field>
+            <field name="forecast_method_id" ref="forecast_method_holt"/>
+            <field name="forecast_parameter_id" ref="forecast_parameter_seasonal"/>
+            <field name="reorder_point">25.0</field>
+            <field name="safety_stock">10.0</field>
+            <field name="max_stock">150.0</field>
+            <field name="supplier_lead_time">45</field>
+            <field name="unit_cost">90.00</field>
+            <field name="holding_cost_rate">22.0</field>
+        </record>
+        
+        <!-- Demo Forecast Plans -->
+        <record id="demo_forecast_plan_laptop" model="forecast.plan">
+            <field name="name">Laptop Forecast - Q1 2024</field>
+            <field name="product_id" ref="demo_product_laptop"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="forecast_method_id" ref="forecast_method_exponential_smoothing"/>
+            <field name="forecast_parameter_id" ref="forecast_parameter_balanced"/>
+            <field name="period_type">monthly</field>
+            <field name="date" eval="(DateTime.today() + relativedelta(months=1)).strftime('%Y-%m-01')"/>
+            <field name="forecasted_quantity">75.0</field>
+            <field name="confidence_level">88.5</field>
+            <field name="state">generated</field>
+            <field name="notes">Q1 forecast based on historical sales data and market trends.</field>
+        </record>
+        
+        <record id="demo_forecast_plan_mouse" model="forecast.plan">
+            <field name="name">Mouse Forecast - March 2024</field>
+            <field name="product_id" ref="demo_product_mouse"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="forecast_method_id" ref="forecast_method_moving_average"/>
+            <field name="forecast_parameter_id" ref="forecast_parameter_high_frequency"/>
+            <field name="period_type">monthly</field>
+            <field name="date" eval="(DateTime.today() + relativedelta(months=1)).strftime('%Y-%m-01')"/>
+            <field name="forecasted_quantity">250.0</field>
+            <field name="confidence_level">92.0</field>
+            <field name="state">generated</field>
+            <field name="notes">High-frequency item with stable demand pattern.</field>
+        </record>
+        
+        <record id="demo_forecast_plan_keyboard" model="forecast.plan">
+            <field name="name">Keyboard Forecast - Q1 2024</field>
+            <field name="product_id" ref="demo_product_keyboard"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="forecast_method_id" ref="forecast_method_holt"/>
+            <field name="forecast_parameter_id" ref="forecast_parameter_seasonal"/>
+            <field name="period_type">monthly</field>
+            <field name="date" eval="(DateTime.today() + relativedelta(months=1)).strftime('%Y-%m-01')"/>
+            <field name="forecasted_quantity">45.0</field>
+            <field name="confidence_level">85.0</field>
+            <field name="state">generated</field>
+            <field name="notes">Seasonal product with gaming market influence.</field>
+        </record>
+        
+        <!-- Demo Replenishment Proposals -->
+        <record id="demo_replenishment_proposal_laptop" model="replenishment.proposal">
+            <field name="name">Laptop Replenishment - March 2024</field>
+            <field name="product_id" ref="demo_product_laptop"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="forecast_plan_id" ref="demo_forecast_plan_laptop"/>
+            <field name="suggested_quantity">60.0</field>
+            <field name="current_stock">15.0</field>
+            <field name="reorder_point">50.0</field>
+            <field name="safety_stock">20.0</field>
+            <field name="proposal_type">purchase</field>
+            <field name="priority">high</field>
+            <field name="urgency_level">soon</field>
+            <field name="proposed_date" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+            <field name="required_date" eval="(DateTime.today() + relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+            <field name="lead_time_days">30</field>
+            <field name="unit_cost">800.00</field>
+            <field name="total_cost">48000.00</field>
+            <field name="state">pending</field>
+            <field name="description">Replenishment proposal based on Q1 forecast and current inventory levels.</field>
+        </record>
+        
+        <record id="demo_replenishment_proposal_mouse" model="replenishment.proposal">
+            <field name="name">Mouse Replenishment - March 2024</field>
+            <field name="product_id" ref="demo_product_mouse"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="forecast_plan_id" ref="demo_forecast_plan_mouse"/>
+            <field name="suggested_quantity">200.0</field>
+            <field name="current_stock">50.0</field>
+            <field name="reorder_point">100.0</field>
+            <field name="safety_stock">30.0</field>
+            <field name="proposal_type">purchase</field>
+            <field name="priority">medium</field>
+            <field name="urgency_level">normal</field>
+            <field name="proposed_date" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+            <field name="required_date" eval="(DateTime.today() + relativedelta(days=7)).strftime('%Y-%m-%d')"/>
+            <field name="lead_time_days">7</field>
+            <field name="unit_cost">15.00</field>
+            <field name="total_cost">3000.00</field>
+            <field name="state">approved</field>
+            <field name="description">Regular replenishment for high-frequency item.</field>
+        </record>
+        
+        <!-- Demo Forecast Accuracy Records -->
+        <record id="demo_forecast_accuracy_laptop" model="forecast.accuracy">
+            <field name="name">Laptop Accuracy - Feb 2024</field>
+            <field name="forecast_plan_id" ref="demo_forecast_plan_laptop"/>
+            <field name="forecasted_quantity">70.0</field>
+            <field name="actual_quantity">68.0</field>
+            <field name="forecast_date" eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-01')"/>
+            <field name="actual_date" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+            <field name="method_used">Exponential Smoothing</field>
+            <field name="parameters_used">Balanced Parameters</field>
+            <field name="state">completed</field>
+            <field name="accuracy_percentage">97.1</field>
+            <field name="absolute_error">2.0</field>
+            <field name="percentage_error">2.9</field>
+        </record>
+        
+        <record id="demo_forecast_accuracy_mouse" model="forecast.accuracy">
+            <field name="name">Mouse Accuracy - Feb 2024</field>
+            <field name="forecast_plan_id" ref="demo_forecast_plan_mouse"/>
+            <field name="forecasted_quantity">240.0</field>
+            <field name="actual_quantity">235.0</field>
+            <field name="forecast_date" eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-01')"/>
+            <field name="actual_date" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+            <field name="method_used">Moving Average</field>
+            <field name="parameters_used">High Frequency Parameters</field>
+            <field name="state">completed</field>
+            <field name="accuracy_percentage">97.9</field>
+            <field name="absolute_error">5.0</field>
+            <field name="percentage_error">2.1</field>
+        </record>
+        
+        <!-- Demo Forecast Simulation -->
+        <record id="demo_forecast_simulation" model="forecast.simulation">
+            <field name="name">Laptop Demand Simulation</field>
+            <field name="product_id" ref="demo_product_laptop"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="description">Simulation to compare different forecasting methods for laptop demand prediction.</field>
+            <field name="simulation_date" eval="DateTime.today().strftime('%Y-%m-%d')"/>
+            <field name="state">completed</field>
+        </record>
+        
+        <!-- Demo Simulation Scenarios -->
+        <record id="demo_simulation_scenario_1" model="forecast.simulation.scenario">
+            <field name="name">Moving Average Scenario</field>
+            <field name="simulation_id" ref="demo_forecast_simulation"/>
+            <field name="forecast_method_id" ref="forecast_method_moving_average"/>
+            <field name="forecast_parameter_id" ref="forecast_parameter_balanced"/>
+            <field name="sequence">10</field>
+            <field name="forecasted_quantity">72.0</field>
+            <field name="confidence_level">85.0</field>
+            <field name="state">completed</field>
+        </record>
+        
+        <record id="demo_simulation_scenario_2" model="forecast.simulation.scenario">
+            <field name="name">Exponential Smoothing Scenario</field>
+            <field name="simulation_id" ref="demo_forecast_simulation"/>
+            <field name="forecast_method_id" ref="forecast_method_exponential_smoothing"/>
+            <field name="forecast_parameter_id" ref="forecast_parameter_balanced"/>
+            <field name="sequence">20</field>
+            <field name="forecasted_quantity">75.0</field>
+            <field name="confidence_level">88.5</field>
+            <field name="state">completed</field>
+        </record>
+        
+        <record id="demo_simulation_scenario_3" model="forecast.simulation.scenario">
+            <field name="name">Holt's Method Scenario</field>
+            <field name="simulation_id" ref="demo_forecast_simulation"/>
+            <field name="forecast_method_id" ref="forecast_method_holt"/>
+            <field name="forecast_parameter_id" ref="forecast_parameter_balanced"/>
+            <field name="sequence">30</field>
+            <field name="forecasted_quantity">78.0</field>
+            <field name="confidence_level">92.0</field>
+            <field name="state">completed</field>
+        </record>
+        
+        <!-- Demo Sales Orders for Historical Data -->
+        <record id="demo_sale_order_1" model="sale.order">
+            <field name="name">SO-DEMO-001</field>
+            <field name="partner_id" ref="base.res_partner_12"/>
+            <field name="date_order" eval="(DateTime.today() - relativedelta(months=3)).strftime('%Y-%m-%d 10:00:00')"/>
+            <field name="state">sale</field>
+        </record>
+        
+        <record id="demo_sale_order_line_1" model="sale.order.line">
+            <field name="order_id" ref="demo_sale_order_1"/>
+            <field name="product_id" ref="demo_product_laptop"/>
+            <field name="product_uom_qty">5.0</field>
+            <field name="price_unit">1200.00</field>
+        </record>
+        
+        <record id="demo_sale_order_2" model="sale.order">
+            <field name="name">SO-DEMO-002</field>
+            <field name="partner_id" ref="base.res_partner_12"/>
+            <field name="date_order" eval="(DateTime.today() - relativedelta(months=2)).strftime('%Y-%m-%d 10:00:00')"/>
+            <field name="state">sale</field>
+        </record>
+        
+        <record id="demo_sale_order_line_2" model="sale.order.line">
+            <field name="order_id" ref="demo_sale_order_2"/>
+            <field name="product_id" ref="demo_product_laptop"/>
+            <field name="product_uom_qty">8.0</field>
+            <field name="price_unit">1200.00</field>
+        </record>
+        
+        <record id="demo_sale_order_3" model="sale.order">
+            <field name="name">SO-DEMO-003</field>
+            <field name="partner_id" ref="base.res_partner_12"/>
+            <field name="date_order" eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-%d 10:00:00')"/>
+            <field name="state">sale</field>
+        </record>
+        
+        <record id="demo_sale_order_line_3" model="sale.order.line">
+            <field name="order_id" ref="demo_sale_order_3"/>
+            <field name="product_id" ref="demo_product_laptop"/>
+            <field name="product_uom_qty">6.0</field>
+            <field name="price_unit">1200.00</field>
+        </record>
+        
+        <!-- Demo Stock Quants -->
+        <record id="demo_stock_quant_laptop" model="stock.quant">
+            <field name="product_id" ref="demo_product_laptop"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="quantity">15.0</field>
+        </record>
+        
+        <record id="demo_stock_quant_mouse" model="stock.quant">
+            <field name="product_id" ref="demo_product_mouse"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="quantity">50.0</field>
+        </record>
+        
+        <record id="demo_stock_quant_keyboard" model="stock.quant">
+            <field name="product_id" ref="demo_product_keyboard"/>
+            <field name="location_id" ref="stock.stock_location_stock"/>
+            <field name="quantity">8.0</field>
+        </record>
+        
+    </data>
+</odoo>

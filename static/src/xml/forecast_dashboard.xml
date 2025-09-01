@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Main Dashboard Template -->
+    <template id="forecast_dashboard_template">
+        <div class="o_forecast_dashboard">
+            <!-- Header Section -->
+            <div class="o_forecast_dashboard_header">
+                <h1>Supply Chain Forecast Dashboard</h1>
+                <div class="o_forecast_dashboard_controls">
+                    <select class="form-control o_date_filter">
+                        <option value="week">This Week</option>
+                        <option value="month" selected="selected">This Month</option>
+                        <option value="quarter">This Quarter</option>
+                        <option value="year">This Year</option>
+                    </select>
+                    <button class="btn btn-primary o_generate_forecast_btn">
+                        <i class="fa fa-magic"></i> Generate Forecasts
+                    </button>
+                    <button class="btn btn-secondary o_refresh_dashboard_btn">
+                        <i class="fa fa-refresh"></i> Refresh
+                    </button>
+                    <button class="btn btn-outline-secondary o_export_data_btn">
+                        <i class="fa fa-download"></i> Export
+                    </button>
+                </div>
+            </div>
+
+            <!-- KPI Cards Section -->
+            <div class="o_forecast_dashboard_kpis">
+                <div class="o_kpi_card" data-kpi-type="forecast_accuracy">
+                    <div class="o_kpi_title">Forecast Accuracy</div>
+                    <div class="o_kpi_value" data-kpi="forecast_accuracy">85.2%</div>
+                    <div class="o_kpi_change text-success">+2.1%</div>
+                </div>
+                
+                <div class="o_kpi_card" data-kpi-type="inventory_turnover">
+                    <div class="o_kpi_title">Inventory Turnover</div>
+                    <div class="o_kpi_value" data-kpi="inventory_turnover">12.5</div>
+                    <div class="o_kpi_change text-success">+0.8</div>
+                </div>
+                
+                <div class="o_kpi_card" data-kpi-type="replenishment_proposals">
+                    <div class="o_kpi_title">Pending Proposals</div>
+                    <div class="o_kpi_value" data-kpi="pending_proposals">24</div>
+                    <div class="o_kpi_change text-warning">+3</div>
+                </div>
+                
+                <div class="o_kpi_card" data-kpi-type="stockout_risk">
+                    <div class="o_kpi_title">Stockout Risk</div>
+                    <div class="o_kpi_value" data-kpi="stockout_risk">8.3%</div>
+                    <div class="o_kpi_change text-danger">+1.2%</div>
+                </div>
+                
+                <div class="o_kpi_card" data-kpi-type="service_level">
+                    <div class="o_kpi_title">Service Level</div>
+                    <div class="o_kpi_value" data-kpi="service_level">94.7%</div>
+                    <div class="o_kpi_change text-success">+0.5%</div>
+                </div>
+                
+                <div class="o_kpi_card" data-kpi-type="fill_rate">
+                    <div class="o_kpi_title">Fill Rate</div>
+                    <div class="o_kpi_value" data-kpi="fill_rate">96.2%</div>
+                    <div class="o_kpi_change text-success">+0.3%</div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="o_forecast_dashboard_charts">
+                <div class="o_chart_container">
+                    <h3>Forecast vs Actual Demand Trend</h3>
+                    <canvas id="forecastTrendChart" class="o_chart"></canvas>
+                </div>
+                
+                <div class="o_chart_container">
+                    <h3>Forecast Accuracy Metrics</h3>
+                    <canvas id="accuracyChart" class="o_chart"></canvas>
+                </div>
+                
+                <div class="o_chart_container">
+                    <h3>Inventory Status Distribution</h3>
+                    <canvas id="inventoryChart" class="o_chart"></canvas>
+                </div>
+                
+                <div class="o_chart_container">
+                    <h3>Replenishment Proposals Status</h3>
+                    <canvas id="replenishmentChart" class="o_chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Tables Section -->
+            <div class="o_forecast_dashboard_tables">
+                <div class="o_table_container">
+                    <h3>Top Products by Forecast Volume</h3>
+                    <table class="table table-striped" id="topProductsTable">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Forecast Quantity</th>
+                                <th>Accuracy</th>
+                                <th>Stockout Risk</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Dynamic content will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="o_table_container">
+                    <h3>Recent Replenishment Proposals</h3>
+                    <table class="table table-striped" id="recentProposalsTable">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Dynamic content will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Alerts Section -->
+            <div class="o_forecast_dashboard_alerts">
+                <h3>Recent Alerts</h3>
+                <div class="o_alerts_list">
+                    <!-- Dynamic content will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Chart Templates -->
+    <template id="forecast_trend_chart_template">
+        <div class="o_chart_widget">
+            <div class="o_chart_header">
+                <h4>Forecast vs Actual Demand Trend</h4>
+                <div class="o_chart_controls">
+                    <button class="btn btn-sm btn-outline-secondary o_chart_export_btn">
+                        <i class="fa fa-download"></i> Export
+                    </button>
+                </div>
+            </div>
+            <div class="o_chart_legend">
+                <div class="o_chart_legend_item" data-dataset-index="0">
+                    <span class="o_legend_color" style="background-color: #007bff;"></span>
+                    <span class="o_legend_label">Forecasted Demand</span>
+                </div>
+                <div class="o_chart_legend_item" data-dataset-index="1">
+                    <span class="o_legend_color" style="background-color: #28a745;"></span>
+                    <span class="o_legend_label">Actual Demand</span>
+                </div>
+            </div>
+            <canvas class="o_chart_canvas"></canvas>
+        </div>
+    </template>
+
+    <template id="accuracy_metrics_chart_template">
+        <div class="o_chart_widget">
+            <div class="o_chart_header">
+                <h4>Forecast Accuracy Metrics</h4>
+                <div class="o_chart_controls">
+                    <button class="btn btn-sm btn-outline-secondary o_chart_export_btn">
+                        <i class="fa fa-download"></i> Export
+                    </button>
+                </div>
+            </div>
+            <div class="o_chart_legend">
+                <div class="o_chart_legend_item" data-dataset-index="0">
+                    <span class="o_legend_color" style="background-color: #ffc107;"></span>
+                    <span class="o_legend_label">MAPE (%)</span>
+                </div>
+                <div class="o_chart_legend_item" data-dataset-index="1">
+                    <span class="o_legend_color" style="background-color: #dc3545;"></span>
+                    <span class="o_legend_label">RMSE</span>
+                </div>
+                <div class="o_chart_legend_item" data-dataset-index="2">
+                    <span class="o_legend_color" style="background-color: #17a2b8;"></span>
+                    <span class="o_legend_label">MAE</span>
+                </div>
+            </div>
+            <canvas class="o_chart_canvas"></canvas>
+        </div>
+    </template>
+
+    <template id="inventory_status_chart_template">
+        <div class="o_chart_widget">
+            <div class="o_chart_header">
+                <h4>Inventory Status Distribution</h4>
+                <div class="o_chart_controls">
+                    <button class="btn btn-sm btn-outline-secondary o_chart_export_btn">
+                        <i class="fa fa-download"></i> Export
+                    </button>
+                </div>
+            </div>
+            <canvas class="o_chart_canvas"></canvas>
+        </div>
+    </template>
+
+    <!-- KPI Card Template -->
+    <template id="kpi_card_template">
+        <div class="o_kpi_card" t-att-data-kpi-type="kpi_type">
+            <div class="o_kpi_title" t-esc="title"/>
+            <div class="o_kpi_value" t-att-data-kpi="kpi_key" t-esc="value"/>
+            <div class="o_kpi_change" t-att-class="change_class" t-esc="change"/>
+        </div>
+    </template>
+
+    <!-- Alert Template -->
+    <template id="alert_template">
+        <div class="o_alert" t-att-class="alert_type" t-att-data-alert-id="alert_id" t-att-data-alert-type="alert_type">
+            <div class="o_alert_title" t-esc="title"/>
+            <div class="o_alert_message" t-esc="message"/>
+            <div class="o_alert_time" t-esc="time"/>
+        </div>
+    </template>
+
+    <!-- Table Row Template -->
+    <template id="table_row_template">
+        <tr>
+            <td t-esc="name"/>
+            <td t-esc="quantity"/>
+            <td t-esc="accuracy"/>
+            <td t-esc="risk"/>
+            <td>
+                <button class="btn btn-sm btn-primary" t-att-data-product-id="id">
+                    View
+                </button>
+            </td>
+        </tr>
+    </template>
+
+    <!-- Proposal Row Template -->
+    <template id="proposal_row_template">
+        <tr>
+            <td t-esc="product_name"/>
+            <td t-esc="quantity"/>
+            <td t-esc="type"/>
+            <td>
+                <span class="badge" t-att-class="'badge-' + status_color" t-esc="status"/>
+            </td>
+            <td t-esc="create_date"/>
+        </tr>
+    </template>
+
+    <!-- Loading Template -->
+    <template id="loading_template">
+        <div class="o_loading_container">
+            <div class="o_loading_spinner">
+                <i class="fa fa-spinner fa-spin"></i>
+            </div>
+            <div class="o_loading_text">Loading dashboard data...</div>
+        </div>
+    </template>
+
+    <!-- Error Template -->
+    <template id="error_template">
+        <div class="o_error_container">
+            <div class="o_error_icon">
+                <i class="fa fa-exclamation-triangle"></i>
+            </div>
+            <div class="o_error_title" t-esc="title"/>
+            <div class="o_error_message" t-esc="message"/>
+            <button class="btn btn-primary o_retry_btn">Retry</button>
+        </div>
+    </template>
+
+    <!-- Empty State Template -->
+    <template id="empty_state_template">
+        <div class="o_empty_state">
+            <div class="o_empty_state_icon">
+                <i class="fa fa-chart-line"></i>
+            </div>
+            <div class="o_empty_state_title" t-esc="title"/>
+            <div class="o_empty_state_message" t-esc="message"/>
+            <button class="btn btn-primary o_action_btn" t-att-data-action="action">
+                <t t-esc="action_text"/>
+            </button>
+        </div>
+    </template>
+
+    <!-- Filter Panel Template -->
+    <template id="filter_panel_template">
+        <div class="o_filter_panel">
+            <div class="o_filter_group">
+                <label class="o_filter_label">Date Range</label>
+                <select class="form-control o_date_filter">
+                    <option value="week">This Week</option>
+                    <option value="month" selected="selected">This Month</option>
+                    <option value="quarter">This Quarter</option>
+                    <option value="year">This Year</option>
+                    <option value="custom">Custom Range</option>
+                </select>
+            </div>
+            
+            <div class="o_filter_group">
+                <label class="o_filter_label">Product Category</label>
+                <select class="form-control o_category_filter">
+                    <option value="">All Categories</option>
+                    <!-- Dynamic options will be populated -->
+                </select>
+            </div>
+            
+            <div class="o_filter_group">
+                <label class="o_filter_label">Location</label>
+                <select class="form-control o_location_filter">
+                    <option value="">All Locations</option>
+                    <!-- Dynamic options will be populated -->
+                </select>
+            </div>
+            
+            <div class="o_filter_group">
+                <label class="o_filter_label">Forecast Method</label>
+                <select class="form-control o_method_filter">
+                    <option value="">All Methods</option>
+                    <!-- Dynamic options will be populated -->
+                </select>
+            </div>
+            
+            <div class="o_filter_actions">
+                <button class="btn btn-primary o_apply_filters_btn">Apply Filters</button>
+                <button class="btn btn-outline-secondary o_clear_filters_btn">Clear All</button>
+            </div>
+        </div>
+    </template>
+
+    <!-- Quick Actions Template -->
+    <template id="quick_actions_template">
+        <div class="o_quick_actions">
+            <div class="o_quick_action_item">
+                <button class="btn btn-outline-primary o_quick_action_btn" data-action="generate_forecast">
+                    <i class="fa fa-magic"></i>
+                    <span>Generate Forecast</span>
+                </button>
+            </div>
+            
+            <div class="o_quick_action_item">
+                <button class="btn btn-outline-success o_quick_action_btn" data-action="create_proposal">
+                    <i class="fa fa-plus"></i>
+                    <span>Create Proposal</span>
+                </button>
+            </div>
+            
+            <div class="o_quick_action_item">
+                <button class="btn btn-outline-info o_quick_action_btn" data-action="run_analysis">
+                    <i class="fa fa-chart-bar"></i>
+                    <span>Run Analysis</span>
+                </button>
+            </div>
+            
+            <div class="o_quick_action_item">
+                <button class="btn btn-outline-warning o_quick_action_btn" data-action="export_report">
+                    <i class="fa fa-file-export"></i>
+                    <span>Export Report</span>
+                </button>
+            </div>
+        </div>
+    </template>
+
+</templates>

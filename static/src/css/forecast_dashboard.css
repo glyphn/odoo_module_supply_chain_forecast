@@ -1,0 +1,385 @@
+/* Supply Chain Forecast Dashboard Styles */
+
+.o_forecast_dashboard {
+    padding: 20px;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+}
+
+.o_forecast_dashboard_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #e9ecef;
+}
+
+.o_forecast_dashboard_header h1 {
+    color: #2c3e50;
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: 300;
+}
+
+.o_forecast_dashboard_controls {
+    display: flex;
+    gap: 10px;
+}
+
+.o_forecast_dashboard_controls .btn {
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.o_forecast_dashboard_controls .btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.o_forecast_dashboard_controls .btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+}
+
+.o_forecast_dashboard_controls .btn-secondary {
+    background-color: #6c757d;
+    border-color: #6c757d;
+}
+
+.o_forecast_dashboard_controls .btn-secondary:hover {
+    background-color: #545b62;
+    border-color: #545b62;
+}
+
+/* KPI Cards */
+.o_forecast_dashboard_kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.o_kpi_card {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-left: 4px solid #007bff;
+}
+
+.o_kpi_card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.o_kpi_title {
+    font-size: 0.9rem;
+    color: #6c757d;
+    font-weight: 500;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.o_kpi_value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 5px;
+    line-height: 1;
+}
+
+.o_kpi_change {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.o_kpi_change:not([class*="text-"]) {
+    color: #28a745;
+}
+
+/* Charts Section */
+.o_forecast_dashboard_charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.o_chart_container {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.o_chart_container h3 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.o_chart {
+    height: 300px;
+    width: 100%;
+}
+
+/* Tables Section */
+.o_forecast_dashboard_tables {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.o_table_container {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.o_table_container h3 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.o_table_container .table {
+    margin-bottom: 0;
+}
+
+.o_table_container .table th {
+    background-color: #f8f9fa;
+    border-top: none;
+    font-weight: 600;
+    color: #495057;
+    font-size: 0.9rem;
+}
+
+.o_table_container .table td {
+    vertical-align: middle;
+    font-size: 0.9rem;
+}
+
+.o_table_container .btn-sm {
+    padding: 5px 10px;
+    font-size: 0.8rem;
+}
+
+/* Alerts Section */
+.o_forecast_dashboard_alerts {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.o_forecast_dashboard_alerts h3 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.o_alerts_list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.o_alert {
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid;
+    background-color: #f8f9fa;
+    transition: all 0.3s ease;
+}
+
+.o_alert:hover {
+    transform: translateX(5px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.o_alert.info {
+    border-left-color: #17a2b8;
+    background-color: #d1ecf1;
+}
+
+.o_alert.success {
+    border-left-color: #28a745;
+    background-color: #d4edda;
+}
+
+.o_alert.warning {
+    border-left-color: #ffc107;
+    background-color: #fff3cd;
+}
+
+.o_alert.danger {
+    border-left-color: #dc3545;
+    background-color: #f8d7da;
+}
+
+.o_alert_title {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 5px;
+    font-size: 0.95rem;
+}
+
+.o_alert_message {
+    color: #6c757d;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.o_alert_time {
+    color: #adb5bd;
+    font-size: 0.8rem;
+    font-style: italic;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .o_forecast_dashboard {
+        padding: 10px;
+    }
+    
+    .o_forecast_dashboard_header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .o_forecast_dashboard_header h1 {
+        font-size: 2rem;
+    }
+    
+    .o_forecast_dashboard_kpis {
+        grid-template-columns: 1fr;
+    }
+    
+    .o_forecast_dashboard_charts {
+        grid-template-columns: 1fr;
+    }
+    
+    .o_forecast_dashboard_tables {
+        grid-template-columns: 1fr;
+    }
+    
+    .o_kpi_value {
+        font-size: 2rem;
+    }
+    
+    .o_chart {
+        height: 250px;
+    }
+}
+
+/* Animation Classes */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.slide-in-left {
+    animation: slideInLeft 0.5s ease-out;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Loading States */
+.o_loading {
+    position: relative;
+    overflow: hidden;
+}
+
+.o_loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* Status Indicators */
+.o_status_indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.o_status_indicator.success {
+    background-color: #28a745;
+}
+
+.o_status_indicator.warning {
+    background-color: #ffc107;
+}
+
+.o_status_indicator.danger {
+    background-color: #dc3545;
+}
+
+.o_status_indicator.info {
+    background-color: #17a2b8;
+}
+
+/* Custom Scrollbar */
+.o_forecast_dashboard ::-webkit-scrollbar {
+    width: 8px;
+}
+
+.o_forecast_dashboard ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.o_forecast_dashboard ::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+.o_forecast_dashboard ::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}

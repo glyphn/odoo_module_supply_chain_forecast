@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Main Menu -->
+        <menuitem id="menu_supply_chain_forecast_root"
+                  name="Supply Chain Forecast"
+                  web_icon="supply_chain_forecast,static/description/icon.png"
+                  sequence="50"/>
+        
+        <!-- Dashboard Menu -->
+        <menuitem id="menu_supply_chain_forecast_dashboard"
+                  name="Dashboard"
+                  parent="menu_supply_chain_forecast_root"
+                  action="action_forecast_dashboard"
+                  sequence="10"/>
+        
+        <!-- Forecasting Menu -->
+        <menuitem id="menu_supply_chain_forecast_forecasting"
+                  name="Forecasting"
+                  parent="menu_supply_chain_forecast_root"
+                  sequence="20"/>
+        
+        <menuitem id="menu_forecast_plan"
+                  name="Forecast Plans"
+                  parent="menu_supply_chain_forecast_forecasting"
+                  action="action_forecast_plan"
+                  sequence="10"/>
+        
+        <menuitem id="menu_forecast_simulation"
+                  name="Forecast Simulations"
+                  parent="menu_supply_chain_forecast_forecasting"
+                  action="action_forecast_simulation"
+                  sequence="20"/>
+        
+        <menuitem id="menu_forecast_accuracy"
+                  name="Forecast Accuracy"
+                  parent="menu_supply_chain_forecast_forecasting"
+                  action="action_forecast_accuracy"
+                  sequence="30"/>
+        
+        <!-- Replenishment Menu -->
+        <menuitem id="menu_supply_chain_forecast_replenishment"
+                  name="Replenishment"
+                  parent="menu_supply_chain_forecast_root"
+                  sequence="30"/>
+        
+        <menuitem id="menu_replenishment_proposal"
+                  name="Replenishment Proposals"
+                  parent="menu_supply_chain_forecast_replenishment"
+                  action="action_replenishment_proposal"
+                  sequence="10"/>
+        
+        <!-- Configuration Menu -->
+        <menuitem id="menu_supply_chain_forecast_config"
+                  name="Configuration"
+                  parent="menu_supply_chain_forecast_root"
+                  sequence="90"/>
+        
+        <menuitem id="menu_forecast_method"
+                  name="Forecast Methods"
+                  parent="menu_supply_chain_forecast_config"
+                  action="action_forecast_method"
+                  sequence="10"/>
+        
+        <menuitem id="menu_forecast_parameter"
+                  name="Forecast Parameters"
+                  parent="menu_supply_chain_forecast_config"
+                  action="action_forecast_parameter"
+                  sequence="20"/>
+        
+        <!-- Products Menu -->
+        <menuitem id="menu_supply_chain_forecast_products"
+                  name="Products"
+                  parent="menu_supply_chain_forecast_root"
+                  sequence="40"/>
+        
+        <menuitem id="menu_product_forecast"
+                  name="Product Forecasts"
+                  parent="menu_supply_chain_forecast_products"
+                  action="action_product_forecast"
+                  sequence="10"/>
+        
+        <!-- Reports Menu -->
+        <menuitem id="menu_supply_chain_forecast_reports"
+                  name="Reports"
+                  parent="menu_supply_chain_forecast_root"
+                  sequence="80"/>
+        
+        <menuitem id="menu_forecast_report"
+                  name="Forecast Reports"
+                  parent="menu_supply_chain_forecast_reports"
+                  action="action_forecast_report"
+                  sequence="10"/>
+        
+        <!-- Wizards Menu -->
+        <menuitem id="menu_supply_chain_forecast_wizards"
+                  name="Wizards"
+                  parent="menu_supply_chain_forecast_root"
+                  sequence="70"/>
+        
+        <menuitem id="menu_forecast_generation_wizard"
+                  name="Generate Forecasts"
+                  parent="menu_supply_chain_forecast_wizards"
+                  action="action_forecast_generation_wizard"
+                  sequence="10"/>
+        
+        <menuitem id="menu_forecast_analysis_wizard"
+                  name="Forecast Analysis"
+                  parent="menu_supply_chain_forecast_wizards"
+                  action="action_forecast_analysis_wizard"
+                  sequence="20"/>
+        
+    </data>
+</odoo>

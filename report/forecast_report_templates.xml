@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Forecast Report Template -->
+        <template id="forecast_report_template" name="Forecast Report">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-call="supply_chain_forecast.forecast_report_document"/>
+                </t>
+            </t>
+        </template>
+        
+        <!-- Forecast Report Document -->
+        <template id="forecast_report_document" name="Forecast Report Document">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <div class="oe_structure"/>
+                    
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-12">
+                                <h1>Supply Chain Forecast Report</h1>
+                                <p class="text-muted">Generated on <t t-esc="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d %H:%M:%S')"/></p>
+                            </div>
+                        </div>
+                        
+                        <!-- Executive Summary -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <h2>Executive Summary</h2>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="card">
+                                            <div class="card-body text-center">
+                                                <h3 class="card-title"><t t-esc="total_forecasts"/></h3>
+                                                <p class="card-text">Total Forecasts</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card">
+                                            <div class="card-body text-center">
+                                                <h3 class="card-title"><t t-esc="average_accuracy"/>%</h3>
+                                                <p class="card-text">Average Accuracy</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card">
+                                            <div class="card-body text-center">
+                                                <h3 class="card-title"><t t-esc="pending_proposals"/></h3>
+                                                <p class="card-text">Pending Proposals</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="card">
+                                            <div class="card-body text-center">
+                                                <h3 class="card-title"><t t-esc="stockout_risk"/>%</h3>
+                                                <p class="card-text">Stockout Risk</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Forecast Details -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <h2>Forecast Details</h2>
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Product</th>
+                                            <th>Location</th>
+                                            <th>Forecasted Quantity</th>
+                                            <th>Actual Quantity</th>
+                                            <th>Accuracy</th>
+                                            <th>Method</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="forecast_data" t-as="forecast">
+                                            <tr>
+                                                <td><t t-esc="forecast['product']"/></td>
+                                                <td><t t-esc="forecast['location']"/></td>
+                                                <td><t t-esc="forecast['forecasted_quantity']"/></td>
+                                                <td><t t-esc="forecast['actual_quantity']"/></td>
+                                                <td><t t-esc="forecast['accuracy']"/>%</td>
+                                                <td><t t-esc="forecast['method']"/></td>
+                                                <td><t t-esc="forecast['status']"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- Replenishment Proposals -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <h2>Replenishment Proposals</h2>
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Product</th>
+                                            <th>Suggested Quantity</th>
+                                            <th>Current Stock</th>
+                                            <th>Priority</th>
+                                            <th>Total Cost</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="proposal_data" t-as="proposal">
+                                            <tr>
+                                                <td><t t-esc="proposal['product']"/></td>
+                                                <td><t t-esc="proposal['suggested_quantity']"/></td>
+                                                <td><t t-esc="proposal['current_stock']"/></td>
+                                                <td><t t-esc="proposal['priority']"/></td>
+                                                <td><t t-esc="proposal['total_cost']"/></td>
+                                                <td><t t-esc="proposal['status']"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- Performance Analysis -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <h2>Performance Analysis</h2>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h4>Accuracy by Method</h4>
+                                        <table class="table table-sm">
+                                            <thead>
+                                                <tr>
+                                                    <th>Method</th>
+                                                    <th>Average Accuracy</th>
+                                                    <th>Count</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <t t-foreach="method_performance" t-as="method">
+                                                    <tr>
+                                                        <td><t t-esc="method['name']"/></td>
+                                                        <td><t t-esc="method['accuracy']"/>%</td>
+                                                        <td><t t-esc="method['count']"/></td>
+                                                    </tr>
+                                                </t>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h4>Top Products by Accuracy</h4>
+                                        <table class="table table-sm">
+                                            <thead>
+                                                <tr>
+                                                    <th>Product</th>
+                                                    <th>Accuracy</th>
+                                                    <th>Forecasts</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <t t-foreach="top_products" t-as="product">
+                                                    <tr>
+                                                        <td><t t-esc="product['name']"/></td>
+                                                        <td><t t-esc="product['accuracy']"/>%</td>
+                                                        <td><t t-esc="product['forecasts']"/></td>
+                                                    </tr>
+                                                </t>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Recommendations -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <h2>Recommendations</h2>
+                                <ul>
+                                    <t t-foreach="recommendations" t-as="rec">
+                                        <li><t t-esc="rec"/></li>
+                                    </t>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- Footer -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <hr/>
+                                <p class="text-muted text-center">
+                                    This report was generated by the Supply Chain Forecasting module.
+                                    For questions or support, please contact your system administrator.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </template>
+        
+    </data>
+</odoo>

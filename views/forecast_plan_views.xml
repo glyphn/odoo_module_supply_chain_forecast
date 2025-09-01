@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Forecast Plan Tree View -->
+        <record id="view_forecast_plan_tree" model="ir.ui.view">
+            <field name="name">forecast.plan.tree</field>
+            <field name="model">forecast.plan</field>
+            <field name="arch" type="xml">
+                <tree string="Forecast Plans" decoration-info="state == 'draft'" decoration-success="state == 'approved'" decoration-warning="state == 'generated'">
+                    <field name="name"/>
+                    <field name="product_id"/>
+                    <field name="location_id"/>
+                    <field name="date"/>
+                    <field name="period_type"/>
+                    <field name="forecasted_quantity" sum="Total Forecasted"/>
+                    <field name="actual_quantity" sum="Total Actual"/>
+                    <field name="forecast_accuracy" widget="percentage"/>
+                    <field name="confidence_level" widget="percentage"/>
+                    <field name="risk_level" widget="badge" decoration-danger="risk_level == 'high'" decoration-warning="risk_level == 'medium'" decoration-success="risk_level == 'low'"/>
+                    <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-warning="state == 'generated'" decoration-success="state == 'approved'" decoration-danger="state == 'cancelled'"/>
+                    <field name="user_id"/>
+                    <field name="last_updated"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Forecast Plan Form View -->
+        <record id="view_forecast_plan_form" model="ir.ui.view">
+            <field name="name">forecast.plan.form</field>
+            <field name="model">forecast.plan</field>
+            <field name="arch" type="xml">
+                <form string="Forecast Plan">
+                    <header>
+                        <button name="action_generate_forecast" string="Generate Forecast" type="object" class="oe_highlight" states="draft"/>
+                        <button name="action_validate_forecast" string="Validate" type="object" class="oe_highlight" states="generated"/>
+                        <button name="action_approve_forecast" string="Approve" type="object" class="oe_highlight" states="validated"/>
+                        <button name="action_cancel_forecast" string="Cancel" type="object" states="draft,generated,validated"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,generated,validated,approved"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Forecast Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Basic Information">
+                                <field name="product_id"/>
+                                <field name="location_id"/>
+                                <field name="warehouse_id"/>
+                                <field name="date"/>
+                                <field name="period_type"/>
+                            </group>
+                            <group string="Forecasting Configuration">
+                                <field name="forecast_method_id"/>
+                                <field name="forecast_parameter_id"/>
+                                <field name="forecast_horizon"/>
+                                <field name="user_id"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Forecast Results">
+                                <field name="forecasted_quantity"/>
+                                <field name="actual_quantity"/>
+                                <field name="forecast_accuracy" widget="percentage"/>
+                                <field name="forecast_error"/>
+                            </group>
+                            <group string="Confidence &amp; Risk">
+                                <field name="confidence_level" widget="percentage"/>
+                                <field name="risk_level" widget="badge" decoration-danger="risk_level == 'high'" decoration-warning="risk_level == 'medium'" decoration-success="risk_level == 'low'"/>
+                                <field name="approved_by"/>
+                                <field name="approved_date"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Replenishment Proposals" name="replenishment_proposals">
+                                <field name="replenishment_proposal_ids" readonly="1">
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="suggested_quantity"/>
+                                        <field name="current_stock"/>
+                                        <field name="reorder_point"/>
+                                        <field name="proposal_type"/>
+                                        <field name="priority" widget="badge" decoration-danger="priority == 'urgent'" decoration-warning="priority == 'high'" decoration-success="priority == 'medium'"/>
+                                        <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-warning="state == 'pending'" decoration-success="state == 'approved'" decoration-danger="state == 'rejected'"/>
+                                        <field name="total_cost"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Accuracy Records" name="accuracy_records">
+                                <field name="accuracy_record_ids" readonly="1">
+                                    <tree>
+                                        <field name="forecast_date"/>
+                                        <field name="forecasted_quantity"/>
+                                        <field name="actual_quantity"/>
+                                        <field name="accuracy_percentage" widget="percentage"/>
+                                        <field name="absolute_error"/>
+                                        <field name="percentage_error" widget="percentage"/>
+                                        <field name="state" widget="badge" decoration-info="state == 'pending'" decoration-success="state == 'completed'"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Notes" name="notes">
+                                <field name="notes" placeholder="Add notes about this forecast..."/>
+                                <field name="comments" placeholder="Add comments..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Forecast Plan Kanban View -->
+        <record id="view_forecast_plan_kanban" model="ir.ui.view">
+            <field name="name">forecast.plan.kanban</field>
+            <field name="model">forecast.plan</field>
+            <field name="arch" type="xml">
+                <kanban string="Forecast Plans" class="o_kanban_small_column" default_group_by="state">
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="product_id"/>
+                    <field name="forecasted_quantity"/>
+                    <field name="forecast_accuracy"/>
+                    <field name="confidence_level"/>
+                    <field name="risk_level"/>
+                    <field name="state"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click">
+                                <div class="oe_kanban_content">
+                                    <div class="o_kanban_record_top">
+                                        <div class="o_kanban_record_headings">
+                                            <strong class="o_kanban_record_title">
+                                                <field name="name"/>
+                                            </strong>
+                                        </div>
+                                    </div>
+                                    <div class="o_kanban_record_body">
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <strong>Product:</strong><br/>
+                                                <field name="product_id"/>
+                                            </div>
+                                            <div class="col-6">
+                                                <strong>Forecast:</strong><br/>
+                                                <field name="forecasted_quantity"/> units
+                                            </div>
+                                        </div>
+                                        <div class="row mt-2">
+                                            <div class="col-6">
+                                                <strong>Accuracy:</strong><br/>
+                                                <field name="forecast_accuracy" widget="percentage"/>
+                                            </div>
+                                            <div class="col-6">
+                                                <strong>Confidence:</strong><br/>
+                                                <field name="confidence_level" widget="percentage"/>
+                                            </div>
+                                        </div>
+                                        <div class="row mt-2">
+                                            <div class="col-12">
+                                                <field name="risk_level" widget="badge" decoration-danger="risk_level == 'high'" decoration-warning="risk_level == 'medium'" decoration-success="risk_level == 'low'"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+        
+        <!-- Forecast Plan Graph View -->
+        <record id="view_forecast_plan_graph" model="ir.ui.view">
+            <field name="name">forecast.plan.graph</field>
+            <field name="model">forecast.plan</field>
+            <field name="arch" type="xml">
+                <graph string="Forecast Analysis" type="bar">
+                    <field name="product_id"/>
+                    <field name="forecasted_quantity" type="measure"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- Forecast Plan Pivot View -->
+        <record id="view_forecast_plan_pivot" model="ir.ui.view">
+            <field name="name">forecast.plan.pivot</field>
+            <field name="model">forecast.plan</field>
+            <field name="arch" type="xml">
+                <pivot string="Forecast Analysis">
+                    <field name="product_id" type="row"/>
+                    <field name="date" type="col" interval="month"/>
+                    <field name="forecasted_quantity" type="measure"/>
+                    <field name="forecast_accuracy" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+        
+        <!-- Forecast Plan Search View -->
+        <record id="view_forecast_plan_search" model="ir.ui.view">
+            <field name="name">forecast.plan.search</field>
+            <field name="model">forecast.plan</field>
+            <field name="arch" type="xml">
+                <search string="Search Forecast Plans">
+                    <field name="name"/>
+                    <field name="product_id"/>
+                    <field name="location_id"/>
+                    <field name="forecast_method_id"/>
+                    <field name="user_id"/>
+                    <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                    <filter string="Generated" name="generated" domain="[('state', '=', 'generated')]"/>
+                    <filter string="Validated" name="validated" domain="[('state', '=', 'validated')]"/>
+                    <filter string="Approved" name="approved" domain="[('state', '=', 'approved')]"/>
+                    <filter string="High Risk" name="high_risk" domain="[('risk_level', '=', 'high')]"/>
+                    <filter string="Low Accuracy" name="low_accuracy" domain="[('forecast_accuracy', '&lt;', 80)]"/>
+                    <separator/>
+                    <filter string="My Forecasts" name="my_forecasts" domain="[('user_id', '=', uid)]"/>
+                    <filter string="This Month" name="this_month" domain="[('date', '&gt;=', (context_today() + relativedelta(day=1)).strftime('%Y-%m-%d')), ('date', '&lt;=', (context_today() + relativedelta(months=1, day=1, days=-1)).strftime('%Y-%m-%d'))]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Product" name="product" context="{'group_by': 'product_id'}"/>
+                        <filter string="Location" name="location" context="{'group_by': 'location_id'}"/>
+                        <filter string="Method" name="method" context="{'group_by': 'forecast_method_id'}"/>
+                        <filter string="Status" name="status" context="{'group_by': 'state'}"/>
+                        <filter string="Risk Level" name="risk" context="{'group_by': 'risk_level'}"/>
+                        <filter string="Month" name="month" context="{'group_by': 'date:month'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Forecast Plan Action -->
+        <record id="action_forecast_plan" model="ir.actions.act_window">
+            <field name="name">Forecast Plans</field>
+            <field name="res_model">forecast.plan</field>
+            <field name="view_mode">tree,form,kanban,graph,pivot</field>
+            <field name="context">{'search_default_this_month': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first forecast plan!
+                </p>
+                <p>
+                    Forecast plans help you predict future demand and optimize inventory levels.
+                    Start by creating a new forecast plan for a product.
+                </p>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

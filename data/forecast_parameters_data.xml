@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Default Forecast Parameters -->
+        
+        <!-- Conservative Parameters -->
+        <record id="forecast_parameter_conservative" model="forecast.parameter">
+            <field name="name">Conservative</field>
+            <field name="code">CONSERVATIVE</field>
+            <field name="description">Conservative forecasting parameters with high safety stock and longer lead times for risk-averse inventory management.</field>
+            <field name="forecast_horizon">6</field>
+            <field name="lead_time_days">45</field>
+            <field name="safety_stock_percentage">0.3</field>
+            <field name="reorder_point_multiplier">1.5</field>
+            <field name="alpha">0.1</field>
+            <field name="beta">0.05</field>
+            <field name="gamma">0.05</field>
+            <field name="window_size">6</field>
+            <field name="is_default">False</field>
+            <field name="sequence">10</field>
+            <field name="notes">Use for: High-value items, critical components, uncertain demand patterns. Higher inventory costs but lower stockout risk.</field>
+        </record>
+        
+        <!-- Balanced Parameters -->
+        <record id="forecast_parameter_balanced" model="forecast.parameter">
+            <field name="name">Balanced</field>
+            <field name="code">BALANCED</field>
+            <field name="description">Balanced forecasting parameters that optimize between inventory costs and service levels for most products.</field>
+            <field name="forecast_horizon">12</field>
+            <field name="lead_time_days">30</field>
+            <field name="safety_stock_percentage">0.2</field>
+            <field name="reorder_point_multiplier">1.2</field>
+            <field name="alpha">0.3</field>
+            <field name="beta">0.1</field>
+            <field name="gamma">0.1</field>
+            <field name="window_size">3</field>
+            <field name="is_default">True</field>
+            <field name="sequence">20</field>
+            <field name="notes">Use for: Standard products, stable demand patterns, general inventory management. Good balance of cost and service.</field>
+        </record>
+        
+        <!-- Aggressive Parameters -->
+        <record id="forecast_parameter_aggressive" model="forecast.parameter">
+            <field name="name">Aggressive</field>
+            <field name="code">AGGRESSIVE</field>
+            <field name="description">Aggressive forecasting parameters with low safety stock and shorter lead times for cost optimization.</field>
+            <field name="forecast_horizon">3</field>
+            <field name="lead_time_days">15</field>
+            <field name="safety_stock_percentage">0.1</field>
+            <field name="reorder_point_multiplier">1.0</field>
+            <field name="alpha">0.5</field>
+            <field name="beta">0.2</field>
+            <field name="gamma">0.15</field>
+            <field name="window_size">2</field>
+            <field name="is_default">False</field>
+            <field name="sequence">30</field>
+            <field name="notes">Use for: Low-value items, fast-moving products, predictable demand. Lower inventory costs but higher stockout risk.</field>
+        </record>
+        
+        <!-- Seasonal Parameters -->
+        <record id="forecast_parameter_seasonal" model="forecast.parameter">
+            <field name="name">Seasonal</field>
+            <field name="code">SEASONAL</field>
+            <field name="description">Parameters optimized for products with strong seasonal demand patterns and predictable cycles.</field>
+            <field name="forecast_horizon">24</field>
+            <field name="lead_time_days">60</field>
+            <field name="safety_stock_percentage">0.25</field>
+            <field name="reorder_point_multiplier">1.3</field>
+            <field name="alpha">0.2</field>
+            <field name="beta">0.1</field>
+            <field name="gamma">0.2</field>
+            <field name="window_size">12</field>
+            <field name="is_default">False</field>
+            <field name="sequence">40</field>
+            <field name="notes">Use for: Seasonal products, fashion items, holiday goods. Accounts for seasonal variations in demand.</field>
+        </record>
+        
+        <!-- High-Frequency Parameters -->
+        <record id="forecast_parameter_high_frequency" model="forecast.parameter">
+            <field name="name">High Frequency</field>
+            <field name="code">HIGH_FREQ</field>
+            <field name="description">Parameters for high-frequency, fast-moving products with frequent replenishment cycles.</field>
+            <field name="forecast_horizon">4</field>
+            <field name="lead_time_days">7</field>
+            <field name="safety_stock_percentage">0.15</field>
+            <field name="reorder_point_multiplier">1.1</field>
+            <field name="alpha">0.4</field>
+            <field name="beta">0.15</field>
+            <field name="gamma">0.1</field>
+            <field name="window_size">2</field>
+            <field name="is_default">False</field>
+            <field name="sequence">50</field>
+            <field name="notes">Use for: Fast-moving consumer goods, daily consumables, products with short shelf life.</field>
+        </record>
+        
+        <!-- Long-Lead Parameters -->
+        <record id="forecast_parameter_long_lead" model="forecast.parameter">
+            <field name="name">Long Lead Time</field>
+            <field name="code">LONG_LEAD</field>
+            <field name="description">Parameters for products with long supplier lead times requiring advanced planning.</field>
+            <field name="forecast_horizon">18</field>
+            <field name="lead_time_days">90</field>
+            <field name="safety_stock_percentage">0.4</field>
+            <field name="reorder_point_multiplier">1.8</field>
+            <field name="alpha">0.15</field>
+            <field name="beta">0.08</field>
+            <field name="gamma">0.05</field>
+            <field name="window_size">8</field>
+            <field name="is_default">False</field>
+            <field name="sequence">60</field>
+            <field name="notes">Use for: Imported goods, custom manufacturing, products with long production cycles.</field>
+        </record>
+        
+        <!-- New Product Parameters -->
+        <record id="forecast_parameter_new_product" model="forecast.parameter">
+            <field name="name">New Product</field>
+            <field name="code">NEW_PRODUCT</field>
+            <field name="description">Conservative parameters for new products with limited historical data and uncertain demand patterns.</field>
+            <field name="forecast_horizon">6</field>
+            <field name="lead_time_days">30</field>
+            <field name="safety_stock_percentage">0.5</field>
+            <field name="reorder_point_multiplier">2.0</field>
+            <field name="alpha">0.2</field>
+            <field name="beta">0.1</field>
+            <field name="gamma">0.1</field>
+            <field name="window_size">3</field>
+            <field name="is_default">False</field>
+            <field name="sequence">70</field>
+            <field name="notes">Use for: New product launches, products with limited sales history, high uncertainty in demand.</field>
+        </record>
+        
+        <!-- End-of-Life Parameters -->
+        <record id="forecast_parameter_eol" model="forecast.parameter">
+            <field name="name">End of Life</field>
+            <field name="code">EOL</field>
+            <field name="description">Parameters for products approaching end-of-life with declining demand patterns.</field>
+            <field name="forecast_horizon">3</field>
+            <field name="lead_time_days">15</field>
+            <field name="safety_stock_percentage">0.1</field>
+            <field name="reorder_point_multiplier">0.8</field>
+            <field name="alpha">0.6</field>
+            <field name="beta">0.3</field>
+            <field name="gamma">0.2</field>
+            <field name="window_size">2</field>
+            <field name="is_default">False</field>
+            <field name="sequence">80</field>
+            <field name="notes">Use for: Products being phased out, declining demand, inventory reduction phase.</field>
+        </record>
+        
+    </data>
+</odoo>

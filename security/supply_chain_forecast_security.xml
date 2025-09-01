@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        
+        <!-- Supply Chain Forecast Security Groups -->
+        
+        <!-- Supply Chain Forecast Admin Group -->
+        <record id="group_supply_chain_forecast_admin" model="res.groups">
+            <field name="name">Supply Chain Forecast Admin</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+            <field name="comment">Full access to all forecasting features, including system configuration and parameter management.</field>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+        
+        <!-- Supply Chain Forecast Manager Group -->
+        <record id="group_supply_chain_forecast_manager" model="res.groups">
+            <field name="name">Supply Chain Forecast Manager</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+            <field name="comment">Can manage forecasts, approve replenishment proposals, and configure forecasting parameters.</field>
+            <field name="implied_ids" eval="[(4, ref('group_supply_chain_forecast_analyst'))]"/>
+        </record>
+        
+        <!-- Supply Chain Forecast Analyst Group -->
+        <record id="group_supply_chain_forecast_analyst" model="res.groups">
+            <field name="name">Supply Chain Forecast Analyst</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+            <field name="comment">Can view forecasts, run simulations, and analyze forecast accuracy.</field>
+        </record>
+        
+        <!-- Supply Chain Forecast User Group -->
+        <record id="group_supply_chain_forecast_user" model="res.groups">
+            <field name="name">Supply Chain Forecast User</field>
+            <field name="category_id" ref="base.module_category_hidden"/>
+            <field name="comment">Basic access to view forecasts and replenishment proposals.</field>
+        </record>
+        
+        <!-- Record Rules for Forecast Plans -->
+        <record id="forecast_plan_rule_admin" model="ir.rule">
+            <field name="name">Forecast Plan: Admin Access</field>
+            <field name="model_id" ref="model_forecast_plan"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_supply_chain_forecast_admin'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        
+        <record id="forecast_plan_rule_manager" model="ir.rule">
+            <field name="name">Forecast Plan: Manager Access</field>
+            <field name="model_id" ref="model_forecast_plan"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_supply_chain_forecast_manager'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        
+        <record id="forecast_plan_rule_analyst" model="ir.rule">
+            <field name="name">Forecast Plan: Analyst Access</field>
+            <field name="model_id" ref="model_forecast_plan"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_supply_chain_forecast_analyst'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        
+        <!-- Record Rules for Replenishment Proposals -->
+        <record id="replenishment_proposal_rule_admin" model="ir.rule">
+            <field name="name">Replenishment Proposal: Admin Access</field>
+            <field name="model_id" ref="model_replenishment_proposal"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_supply_chain_forecast_admin'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        
+        <record id="replenishment_proposal_rule_manager" model="ir.rule">
+            <field name="name">Replenishment Proposal: Manager Access</field>
+            <field name="model_id" ref="model_replenishment_proposal"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_supply_chain_forecast_manager'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        
+        <record id="replenishment_proposal_rule_analyst" model="ir.rule">
+            <field name="name">Replenishment Proposal: Analyst Access</field>
+            <field name="model_id" ref="model_replenishment_proposal"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_supply_chain_forecast_analyst'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        
+        <!-- Record Rules for Forecast Methods -->
+        <record id="forecast_method_rule_admin" model="ir.rule">
+            <field name="name">Forecast Method: Admin Access</field>
+            <field name="model_id" ref="model_forecast_method"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_supply_chain_forecast_admin'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        
+        <record id="forecast_method_rule_manager" model="ir.rule">
+            <field name="name">Forecast Method: Manager Access</field>
+            <field name="model_id" ref="model_forecast_method"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_supply_chain_forecast_manager'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        
+        <!-- Record Rules for Forecast Parameters -->
+        <record id="forecast_parameter_rule_admin" model="ir.rule">
+            <field name="name">Forecast Parameter: Admin Access</field>
+            <field name="model_id" ref="model_forecast_parameter"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_supply_chain_forecast_admin'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        
+        <record id="forecast_parameter_rule_manager" model="ir.rule">
+            <field name="name">Forecast Parameter: Manager Access</field>
+            <field name="model_id" ref="model_forecast_parameter"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_supply_chain_forecast_manager'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        
+        <!-- Record Rules for Forecast Accuracy -->
+        <record id="forecast_accuracy_rule_admin" model="ir.rule">
+            <field name="name">Forecast Accuracy: Admin Access</field>
+            <field name="model_id" ref="model_forecast_accuracy"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_supply_chain_forecast_admin'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        
+        <record id="forecast_accuracy_rule_analyst" model="ir.rule">
+            <field name="name">Forecast Accuracy: Analyst Access</field>
+            <field name="model_id" ref="model_forecast_accuracy"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_supply_chain_forecast_analyst'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        
+        <!-- Record Rules for Forecast Simulations -->
+        <record id="forecast_simulation_rule_admin" model="ir.rule">
+            <field name="name">Forecast Simulation: Admin Access</field>
+            <field name="model_id" ref="model_forecast_simulation"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_supply_chain_forecast_admin'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        
+        <record id="forecast_simulation_rule_analyst" model="ir.rule">
+            <field name="name">Forecast Simulation: Analyst Access</field>
+            <field name="model_id" ref="model_forecast_simulation"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_supply_chain_forecast_analyst'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        
+    </data>
+</odoo>

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Forecast Parameter Tree View -->
+        <record id="view_forecast_parameter_tree" model="ir.ui.view">
+            <field name="name">forecast.parameter.tree</field>
+            <field name="model">forecast.parameter</field>
+            <field name="arch" type="xml">
+                <tree string="Forecast Parameters">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="forecast_horizon"/>
+                    <field name="lead_time_days"/>
+                    <field name="safety_stock_percentage" widget="percentage"/>
+                    <field name="reorder_point_multiplier"/>
+                    <field name="alpha"/>
+                    <field name="beta"/>
+                    <field name="gamma"/>
+                    <field name="window_size"/>
+                    <field name="is_default" widget="boolean_toggle"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Forecast Parameter Form View -->
+        <record id="view_forecast_parameter_form" model="ir.ui.view">
+            <field name="name">forecast.parameter.form</field>
+            <field name="model">forecast.parameter</field>
+            <field name="arch" type="xml">
+                <form string="Forecast Parameters">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Parameter Set Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Basic Information">
+                                <field name="code"/>
+                                <field name="sequence"/>
+                                <field name="is_default"/>
+                                <field name="active"/>
+                            </group>
+                            <group string="Forecasting Horizon">
+                                <field name="forecast_horizon"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Inventory Parameters">
+                                <field name="lead_time_days"/>
+                                <field name="safety_stock_percentage" widget="percentage"/>
+                                <field name="reorder_point_multiplier"/>
+                            </group>
+                            <group string="Algorithm Parameters">
+                                <field name="alpha"/>
+                                <field name="beta"/>
+                                <field name="gamma"/>
+                                <field name="window_size"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Description" name="description">
+                                <field name="description" placeholder="Describe this parameter set..."/>
+                            </page>
+                            <page string="Usage Notes" name="notes">
+                                <field name="notes" placeholder="Add usage notes and recommendations..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Forecast Parameter Search View -->
+        <record id="view_forecast_parameter_search" model="ir.ui.view">
+            <field name="name">forecast.parameter.search</field>
+            <field name="model">forecast.parameter</field>
+            <field name="arch" type="xml">
+                <search string="Search Forecast Parameters">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                    <filter string="Default Parameters" name="default" domain="[('is_default', '=', True)]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Active" name="active_group" context="{'group_by': 'active'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Forecast Parameter Action -->
+        <record id="action_forecast_parameter" model="ir.actions.act_window">
+            <field name="name">Forecast Parameters</field>
+            <field name="res_model">forecast.parameter</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_active': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first forecast parameter set!
+                </p>
+                <p>
+                    Forecast parameters define the configuration for forecasting algorithms.
+                    Create different parameter sets for different business scenarios and product types.
+                </p>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

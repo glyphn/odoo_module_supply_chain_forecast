@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Forecast Report Action -->
+        <record id="action_forecast_report" model="ir.actions.report">
+            <field name="name">Forecast Report</field>
+            <field name="model">forecast.plan</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">supply_chain_forecast.forecast_report_template</field>
+            <field name="report_file">supply_chain_forecast.forecast_report_template</field>
+            <field name="print_report_name">'Forecast Report - %s' % (object.name)</field>
+            <field name="binding_model_id" ref="model_forecast_plan"/>
+            <field name="binding_type">report</field>
+        </record>
+        
+        <!-- Forecast Accuracy Report Action -->
+        <record id="action_forecast_accuracy_report" model="ir.actions.report">
+            <field name="name">Forecast Accuracy Report</field>
+            <field name="model">forecast.accuracy</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">supply_chain_forecast.forecast_accuracy_report_template</field>
+            <field name="report_file">supply_chain_forecast.forecast_accuracy_report_template</field>
+            <field name="print_report_name">'Forecast Accuracy Report - %s' % (object.name)</field>
+            <field name="binding_model_id" ref="model_forecast_accuracy"/>
+            <field name="binding_type">report</field>
+        </record>
+        
+        <!-- Replenishment Proposal Report Action -->
+        <record id="action_replenishment_proposal_report" model="ir.actions.report">
+            <field name="name">Replenishment Proposal Report</field>
+            <field name="model">replenishment.proposal</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">supply_chain_forecast.replenishment_proposal_report_template</field>
+            <field name="report_file">supply_chain_forecast.replenishment_proposal_report_template</field>
+            <field name="print_report_name">'Replenishment Proposal Report - %s' % (object.name)</field>
+            <field name="binding_model_id" ref="model_replenishment_proposal"/>
+            <field name="binding_type">report</field>
+        </record>
+        
+        <!-- Forecast Simulation Report Action -->
+        <record id="action_forecast_simulation_report" model="ir.actions.report">
+            <field name="name">Forecast Simulation Report</field>
+            <field name="model">forecast.simulation</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">supply_chain_forecast.forecast_simulation_report_template</field>
+            <field name="report_file">supply_chain_forecast.forecast_simulation_report_template</field>
+            <field name="print_report_name">'Forecast Simulation Report - %s' % (object.name)</field>
+            <field name="binding_model_id" ref="model_forecast_simulation"/>
+            <field name="binding_type">report</field>
+        </record>
+        
+    </data>
+</odoo>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Forecast Dashboard Action -->
+        <record id="action_forecast_dashboard" model="ir.actions.client">
+            <field name="name">Forecast Dashboard</field>
+            <field name="tag">forecast_dashboard</field>
+        </record>
+        
+        <!-- Forecast Dashboard Template -->
+        <template id="forecast_dashboard_template" name="Forecast Dashboard">
+            <div class="o_forecast_dashboard">
+                <!-- Header -->
+                <div class="o_forecast_dashboard_header">
+                    <h1>Supply Chain Forecast Dashboard</h1>
+                    <div class="o_forecast_dashboard_controls">
+                        <button class="btn btn-primary" t-on-click="refreshDashboard">Refresh</button>
+                        <button class="btn btn-secondary" t-on-click="exportData">Export</button>
+                    </div>
+                </div>
+                
+                <!-- KPI Cards -->
+                <div class="o_forecast_dashboard_kpis">
+                    <div class="o_kpi_card">
+                        <div class="o_kpi_title">Total Forecasts</div>
+                        <div class="o_kpi_value" t-esc="totalForecasts">0</div>
+                        <div class="o_kpi_change" t-esc="forecastChange">+0%</div>
+                    </div>
+                    <div class="o_kpi_card">
+                        <div class="o_kpi_title">Average Accuracy</div>
+                        <div class="o_kpi_value" t-esc="averageAccuracy">0%</div>
+                        <div class="o_kpi_change" t-esc="accuracyChange">+0%</div>
+                    </div>
+                    <div class="o_kpi_card">
+                        <div class="o_kpi_title">Pending Proposals</div>
+                        <div class="o_kpi_value" t-esc="pendingProposals">0</div>
+                        <div class="o_kpi_change" t-esc="proposalChange">+0%</div>
+                    </div>
+                    <div class="o_kpi_card">
+                        <div class="o_kpi_title">Stockout Risk</div>
+                        <div class="o_kpi_value" t-esc="stockoutRisk">0%</div>
+                        <div class="o_kpi_change" t-esc="riskChange">+0%</div>
+                    </div>
+                </div>
+                
+                <!-- Charts Section -->
+                <div class="o_forecast_dashboard_charts">
+                    <div class="o_chart_container">
+                        <h3>Forecast vs Actual</h3>
+                        <div class="o_chart" id="forecast_vs_actual_chart"></div>
+                    </div>
+                    <div class="o_chart_container">
+                        <h3>Forecast Accuracy by Method</h3>
+                        <div class="o_chart" id="accuracy_by_method_chart"></div>
+                    </div>
+                </div>
+                
+                <!-- Tables Section -->
+                <div class="o_forecast_dashboard_tables">
+                    <div class="o_table_container">
+                        <h3>Top Products by Forecast Accuracy</h3>
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Forecast Accuracy</th>
+                                    <th>Stockout Risk</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="topProducts" t-as="product">
+                                    <td t-esc="product.name"/>
+                                    <td t-esc="product.accuracy"/>
+                                    <td t-esc="product.risk"/>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" t-on-click="viewProduct" t-att-data-product-id="product.id">View</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="o_table_container">
+                        <h3>Recent Replenishment Proposals</h3>
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Quantity</th>
+                                    <th>Priority</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="recentProposals" t-as="proposal">
+                                    <td t-esc="proposal.product"/>
+                                    <td t-esc="proposal.quantity"/>
+                                    <td t-esc="proposal.priority"/>
+                                    <td t-esc="proposal.status"/>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary" t-on-click="viewProposal" t-att-data-proposal-id="proposal.id">View</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Alerts Section -->
+                <div class="o_forecast_dashboard_alerts">
+                    <h3>Alerts &amp; Notifications</h3>
+                    <div class="o_alerts_list">
+                        <div t-foreach="alerts" t-as="alert" class="o_alert" t-att-class="alert.type">
+                            <div class="o_alert_title" t-esc="alert.title"/>
+                            <div class="o_alert_message" t-esc="alert.message"/>
+                            <div class="o_alert_time" t-esc="alert.time"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </template>
+        
+        <!-- Forecast Dashboard Assets -->
+        <template id="forecast_dashboard_assets" inherit_id="web.assets_backend">
+            <xpath expr="." position="inside">
+                <link rel="stylesheet" type="text/css" href="/supply_chain_forecast/static/src/css/forecast_dashboard.css"/>
+                <script type="text/javascript" src="/supply_chain_forecast/static/src/js/forecast_dashboard.js"/>
+                <script type="text/javascript" src="/supply_chain_forecast/static/src/js/forecast_charts.js"/>
+            </xpath>
+        </template>
+        
+    </data>
+</odoo>

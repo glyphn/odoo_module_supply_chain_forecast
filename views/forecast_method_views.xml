@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Forecast Method Tree View -->
+        <record id="view_forecast_method_tree" model="ir.ui.view">
+            <field name="name">forecast.method.tree</field>
+            <field name="model">forecast.method</field>
+            <field name="arch" type="xml">
+                <tree string="Forecast Methods">
+                    <field name="sequence" widget="handle"/>
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="method_type"/>
+                    <field name="window_size"/>
+                    <field name="alpha"/>
+                    <field name="beta"/>
+                    <field name="gamma"/>
+                    <field name="accuracy_threshold" widget="percentage"/>
+                    <field name="confidence_level" widget="percentage"/>
+                    <field name="is_default" widget="boolean_toggle"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Forecast Method Form View -->
+        <record id="view_forecast_method_form" model="ir.ui.view">
+            <field name="name">forecast.method.form</field>
+            <field name="model">forecast.method</field>
+            <field name="arch" type="xml">
+                <form string="Forecast Method">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Method Name"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Basic Information">
+                                <field name="code"/>
+                                <field name="method_type"/>
+                                <field name="sequence"/>
+                                <field name="is_default"/>
+                                <field name="active"/>
+                            </group>
+                            <group string="Performance">
+                                <field name="accuracy_threshold" widget="percentage"/>
+                                <field name="confidence_level" widget="percentage"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Moving Average Parameters" attrs="{'invisible': [('method_type', '!=', 'moving_average')]}">
+                                <field name="window_size"/>
+                            </group>
+                            <group string="Exponential Smoothing Parameters" attrs="{'invisible': [('method_type', '!=', 'exponential_smoothing')]}">
+                                <field name="alpha"/>
+                                <field name="beta"/>
+                                <field name="gamma"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="ARIMA Parameters" attrs="{'invisible': [('method_type', '!=', 'arima')]}">
+                                <field name="p_order"/>
+                                <field name="d_order"/>
+                                <field name="q_order"/>
+                            </group>
+                            <group string="Seasonal Parameters" attrs="{'invisible': [('method_type', 'not in', ['seasonal_decomposition', 'exponential_smoothing'])]}">
+                                <field name="seasonal_period"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Description" name="description">
+                                <field name="description" placeholder="Describe this forecasting method..."/>
+                            </page>
+                            <page string="Formula" name="formula">
+                                <field name="formula" placeholder="Enter the mathematical formula..."/>
+                            </page>
+                            <page string="Usage Notes" name="usage_notes">
+                                <field name="usage_notes" placeholder="Add usage notes and recommendations..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Forecast Method Search View -->
+        <record id="view_forecast_method_search" model="ir.ui.view">
+            <field name="name">forecast.method.search</field>
+            <field name="model">forecast.method</field>
+            <field name="arch" type="xml">
+                <search string="Search Forecast Methods">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="method_type"/>
+                    <filter string="Active" name="active" domain="[('active', '=', True)]"/>
+                    <filter string="Default Method" name="default" domain="[('is_default', '=', True)]"/>
+                    <filter string="Moving Average" name="moving_average" domain="[('method_type', '=', 'moving_average')]"/>
+                    <filter string="Exponential Smoothing" name="exponential_smoothing" domain="[('method_type', '=', 'exponential_smoothing')]"/>
+                    <filter string="ARIMA" name="arima" domain="[('method_type', '=', 'arima')]"/>
+                    <group expand="0" string="Group By">
+                        <filter string="Method Type" name="method_type" context="{'group_by': 'method_type'}"/>
+                        <filter string="Active" name="active_group" context="{'group_by': 'active'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Forecast Method Action -->
+        <record id="action_forecast_method" model="ir.actions.act_window">
+            <field name="name">Forecast Methods</field>
+            <field name="res_model">forecast.method</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_active': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Create your first forecast method!
+                </p>
+                <p>
+                    Forecast methods define the algorithms used to predict future demand.
+                    Configure different methods for different types of products and demand patterns.
+                </p>
+            </field>
+        </record>
+        
+    </data>
+</odoo>
